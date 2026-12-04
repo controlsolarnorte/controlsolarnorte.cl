@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Control Solar Norte | Tecnología en Control Solar & Retrofit Térmico Euroglass®</title>
+  <meta name="description" content="Soluciones de alta tecnología en láminas nanocerámicas Euroglass® para retrofit térmico, reducción de gasto eléctrico, huella de carbono, protección UV y seguridad en cristales sin modificar infraestructura. Iquique, Arica y Antofagasta." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            csn: {
+              navy: '#354559',
+              slate: '#56697A',
+              gold: '#FABF27',
+              dark: '#1E2936',
+              light: '#F4F6F9'
+            }
+          },
+          fontFamily: {
+            display: ['Montserrat', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .hero-bg {
+      background-color: #354559;
+      background-image:
+        radial-gradient(circle at 82% 18%, rgba(250, 191, 39, 0.24) 0%, transparent 42%),
+        radial-gradient(circle at 12% 88%, rgba(86, 105, 122, 0.35) 0%, transparent 50%),
+        linear-gradient(135deg, #1E2936 0%, #354559 55%, #56697A 100%);
+    }
+    .meter-lcd {
+      font-family: 'Courier New', Courier, monospace;
+      letter-spacing: 0.06em;
+    }
+  </style>
+</head>
+<body class="font-sans text-slate-800 bg-white antialiased selection:bg-csn-gold selection:text-csn-navy">
+
+  <!-- Barra Superior de Contacto -->
+  <div class="bg-csn-dark text-slate-200 text-xs py-2 px-4 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-csn-gold animate-pulse"></span>
+        <span class="tracking-wide uppercase font-semibold text-[11px]">Retrofit Térmico & Control Solar · Iquique · Arica · Antofagasta</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="mailto:francisco.concha@controlsolarnorte.cl" class="hover:text-csn-gold transition hidden sm:inline">francisco.concha@controlsolarnorte.cl</a>
+        <a href="https://wa.me/56998498337?text=Hola%20Francisco,%20quiero%20coordinar%20mi%20medici%C3%B3n%20en%20terreno." target="_blank" rel="noopener" class="text-csn-gold font-bold hover:underline">
+          +56 9 9849 8337
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navegación Principal con Logo Oficial -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Logo Oficial Control Solar Norte -->
+      <a href="#" class="flex items-center group" aria-label="Control Solar Norte Inicio">
+        <svg viewBox="0 0 340 135" class="h-14 sm:h-16 w-auto block" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Oficial Control Solar Norte">
+          <g transform="translate(10, 6)">
+            <polygon points="48,2 43,13 53,13" fill="#FABF27"></polygon>
+            <polygon points="70,8 61,15 69,20" fill="#FABF27"></polygon>
+            <polygon points="86,24 75,26 80,34" fill="#FABF27"></polygon>
+            <polygon points="92,46 81,41 81,51" fill="#FABF27"></polygon>
+            <polygon points="86,68 80,58 75,66" fill="#FABF27"></polygon>
+            <polygon points="10,68 21,66 16,58" fill="#FABF27"></polygon>
+            <polygon points="4,46 15,51 15,41" fill="#FABF27"></polygon>
+            <polygon points="10,24 16,34 21,26" fill="#FABF27"></polygon>
+            <polygon points="26,8 27,20 35,15" fill="#FABF27"></polygon>
+            <path d="M 22.5 58 A 28 28 0 1 1 73.5 58 A 27 27 0 0 0 22.5 58 Z" fill="#FABF27"></path>
+            <path d="M 30 57 A 22 22 0 0 1 66 57" stroke="#FABF27" stroke-width="3.6" stroke-linecap="round"></path>
+            <path d="M 35 63.5 A 15 15 0 0 1 61 63.5" stroke="#FABF27" stroke-width="3.6" stroke-linecap="round"></path>
+            <path d="M 40.5 70 A 8.5 8.5 0 0 1 55.5 70" stroke="#FABF27" stroke-width="3.6" stroke-linecap="round"></path>
+            <rect x="35.5" y="76" width="25" height="45" rx="6" fill="#FFFFFF" stroke="#354559" stroke-width="3.8"></rect>
+            <circle cx="48" cy="87.5" r="5" fill="#56697A" stroke="#354559" stroke-width="1.8"></circle>
+            <rect x="41.5" y="97.5" width="13" height="2.8" rx="1.4" fill="#354559"></rect>
+            <rect x="41.5" y="103.5" width="13" height="2.8" rx="1.4" fill="#354559"></rect>
+            <rect x="41.5" y="109.5" width="13" height="2.8" rx="1.4" fill="#354559"></rect>
+          </g>
+          <text x="115" y="62" fill="#000000" font-family="'Montserrat', 'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="33" letter-spacing="-0.8">Control Solar</text>
+          <text x="218" y="96" text-anchor="middle" fill="#FABF27" font-family="'Montserrat', 'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="30" letter-spacing="0.5">Norte</text>
+        </svg>
+      </a>
+
+      <!-- Enlaces de Navegación -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-csn-navy">
+        <a href="#retrofit-termico" class="hover:text-csn-slate transition">Retrofit Térmico</a>
+        <a href="#demostracion" class="hover:text-csn-slate transition">Mediciones SM206</a>
+        <a href="#confort-ideal" class="hover:text-csn-slate transition">Estándar Confort</a>
+        <a href="#huella-carbono" class="hover:text-csn-slate transition">Ahorro & CO₂</a>
+        <a href="#euroglass" class="hover:text-csn-slate transition">Euroglass®</a>
+        <a href="#soak-shield" class="hover:text-csn-slate transition">Soak Shield</a>
+      </nav>
+
+      <!-- Botón WhatsApp Header -->
+      <a href="https://wa.me/56998498337?text=Hola%20Control%20Solar%20Norte,%20quiero%20coordinar%20una%20medici%C3%B3n%20en%20vivo%20en%20mis%20ventanales." target="_blank" rel="noopener"
+         class="inline-flex items-center gap-2 bg-csn-gold hover:bg-amber-400 text-csn-navy font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm transition">
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+        <span>Coordina tu Medición</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Portada / Hero Principal -->
+  <section class="hero-bg text-white py-16 md:py-24 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 bg-csn-gold/15 border border-csn-gold/40 px-4 py-1.5 rounded-full text-xs font-extrabold tracking-widest text-csn-gold uppercase">
+            <span>Retrofit Térmico & Eficiencia Energética · Zona Norte</span>
+          </div>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[50px] leading-[1.12]">
+            Retrofit Térmico de Alta Tecnología con <span class="text-csn-gold">Láminas Nanocerámicas Euroglass®</span>
+          </h1>
+          <p class="text-slate-200 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Transformamos el desempeño energético de tus cristales existentes <strong>sin modificar la infraestructura</strong>. Deja el calor donde corresponde: <strong>afuera</strong>, reduciendo el consumo eléctrico de climatización y la huella de carbono de tu propiedad.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 pt-2">
+            <a href="https://wa.me/56998498337?text=Hola%20Francisco,%20quiero%20coordinar%20ahora%20mi%20medici%C3%B3n%20solar%20en%20terreno." target="_blank" rel="noopener"
+               class="inline-flex justify-center items-center gap-2.5 bg-csn-gold hover:bg-amber-400 text-csn-navy font-extrabold px-7 py-4 rounded-xl shadow-lg transition text-base">
+              <span>¡Coordina Ahora tu Medición!</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+            </a>
+            <a href="#demostracion"
+               class="inline-flex justify-center items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-6 py-4 rounded-xl transition text-base">
+              Ver Mediciones Reales SM206
+            </a>
+          </div>
+        </div>
+
+        <!-- Panel Destacado -->
+        <div class="lg:col-span-5">
+          <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-7 sm:p-8 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-white/15 pb-4 mb-6">
+              <span class="text-xs font-extrabold uppercase tracking-widest text-csn-gold">Demostración Técnica en Terreno</span>
+              <span class="bg-csn-gold text-csn-navy text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">EN VIVO</span>
+            </div>
+
+            <div class="text-center py-4 bg-csn-dark/60 rounded-2xl border border-white/10 px-4">
+              <p class="text-xs uppercase tracking-widest text-slate-300 font-semibold">Rechazo al Infrarrojo hasta</p>
+              <div class="font-display font-black text-6xl sm:text-7xl text-csn-gold my-1 tracking-tight">96%</div>
+              <p class="text-xs text-slate-200">Caída directa de la radiación solar incidente (W/m²)</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 mt-5 text-center">
+              <div class="bg-white/10 rounded-xl p-3.5 border border-white/10">
+                <span class="font-display font-extrabold text-2xl text-white block">0% Obra</span>
+                <span class="text-[11px] text-slate-300">Sin cambiar ventanas</span>
+              </div>
+              <div class="bg-white/10 rounded-xl p-3.5 border border-white/10">
+                <span class="font-display font-extrabold text-2xl text-csn-gold block">-8 °C aprox.</span>
+                <span class="text-[11px] text-slate-300">Reducción térmica</span>
+              </div>
+              <div class="bg-white/10 rounded-xl p-3.5 border border-white/10">
+                <span class="font-display font-extrabold text-2xl text-csn-gold block">Hasta 40%</span>
+                <span class="text-[11px] text-slate-300">Ahorro eléctrico A/C</span>
+              </div>
+              <div class="bg-white/10 rounded-xl p-3.5 border border-white/10">
+                <span class="font-display font-extrabold text-2xl text-white block">100% UV</span>
+                <span class="text-[11px] text-slate-300">Bloqueo ultravioleta</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección 2: ¿Quiénes somos? y El Concepto de Retrofit Térmico -->
+  <section id="retrofit-termico" class="py-16 md:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 space-y-5">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-csn-slate">¿Qué es el Retrofit Térmico?</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-csn-navy leading-tight">
+            Modernización Térmica Inteligente sin Modificar tu Infraestructura
+          </h2>
+          <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+            En <strong>Control Solar Norte</strong> sabemos lo que es vivir y trabajar bajo la radiación extrema de Iquique, Arica y Antofagasta: espacios sobrecalentados y sistemas de aire acondicionado operando al límite.
+          </p>
+          <p class="text-slate-600 text-base leading-relaxed">
+            El <strong>retrofit térmico arquitectónico</strong> consiste en actualizar tecnológicamente los cristales existentes mediante láminas nanocerámicas de alta ingeniería, elevando su eficiencia energética al nivel de fachadas modernas <strong>sin desmontar marcos, sin obras civiles, sin generar escombros y sin detener la operación de tu hogar o empresa</strong>.
+          </p>
+          <div class="pt-2 grid sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-csn-light border-l-4 border-csn-gold">
+              <strong class="text-csn-navy font-display text-sm block">Cero Intervención Estructural</strong>
+              <span class="text-xs text-slate-600 mt-1 block">Conservas tus ventanales, perfilería y fachadas actuales sin generación de residuos de construcción.</span>
+            </div>
+            <div class="p-4 rounded-xl bg-csn-light border-l-4 border-csn-navy">
+              <strong class="text-csn-navy font-display text-sm block">Transparencia Intacta</strong>
+              <span class="text-xs text-slate-600 mt-1 block">Dejamos el calor afuera manteniendo la luz natural y la vista exterior sin efecto espejo oscuro.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Métricas Clave -->
+        <div id="resultados" class="lg:col-span-6">
+          <div class="bg-csn-light rounded-3xl p-7 sm:p-9 border border-slate-200/80">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-csn-slate">Impacto Inmediato en tus Espacios</span>
+            <h3 class="font-display font-extrabold text-2xl text-csn-navy mt-1">
+              Beneficios medibles desde el primer minuto de instalación
+            </h3>
+            <div class="grid sm:grid-cols-2 gap-5 mt-7">
+              <div class="bg-white p-6 rounded-2xl shadow-xs border border-slate-100">
+                <span class="font-display font-black text-4xl text-csn-navy">100%</span>
+                <h4 class="font-display font-bold text-sm text-csn-navy mt-2">Bloqueo Rayos UV</h4>
+                <p class="text-xs text-slate-500 mt-1">Protege salud de personas, pisos, cortinas y mobiliario contra el daño solar.</p>
+              </div>
+              <div class="bg-white p-6 rounded-2xl shadow-xs border border-slate-100">
+                <span class="font-display font-black text-4xl text-csn-gold">-8 °C</span>
+                <h4 class="font-display font-bold text-sm text-csn-navy mt-2">Reducción Térmica Aprox.</h4>
+                <p class="text-xs text-slate-500 mt-1">Disminución directa de la carga térmica radiante que atraviesa el vidrio.</p>
+              </div>
+              <div class="bg-white p-6 rounded-2xl shadow-xs border border-slate-100">
+                <span class="font-display font-black text-4xl text-csn-gold">40%</span>
+                <h4 class="font-display font-bold text-sm text-csn-navy mt-2">Ahorro Consumo Eléctrico</h4>
+                <p class="text-xs text-slate-500 mt-1">Menor demanda energética en equipos de aire acondicionado (HVAC).</p>
+              </div>
+              <div class="bg-white p-6 rounded-2xl shadow-xs border border-slate-100">
+                <span class="font-display font-black text-4xl text-csn-navy">10 Años</span>
+                <h4 class="font-display font-bold text-sm text-csn-navy mt-2">Garantía Escrita*</h4>
+                <p class="text-xs text-slate-500 mt-1">Respaldo técnico oficial Euroglass® según modelo y aplicación.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección 3: Demostración Técnica en Terreno + Fotos Reales de Mediciones (W/m²) -->
+  <section id="demostracion" class="py-16 md:py-24 bg-csn-navy text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-csn-gold">Evidencia Instrumental en Vivo</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-2">
+          Mediciones Reales Antes y Después con Solar Power Meter SM206
+        </h2>
+        <p class="text-slate-300 mt-3 text-base">
+          Comprobamos en terreno con instrumento digital calibrado <strong>SM206 (W/m²)</strong> cómo nuestras láminas bloquean la radiación térmica incidente en el momento.
+        </p>
+      </div>
+
+      <!-- Caso Real en Formato Visor Instrumental · Lámina Eurovision NS35 -->
+      <div class="max-w-3xl mx-auto mt-12">
+        <div class="bg-csn-dark/85 border border-white/15 rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <span class="text-xs font-bold uppercase tracking-wider text-csn-gold">Medición en Terreno · Lámina Eurovision NS35®</span>
+              <span class="text-xs bg-emerald-500/20 text-emerald-300 font-bold px-3 py-1 rounded-full">-62.9% Radiación Solar</span>
+            </div>
+
+            <!-- Galería Fotográfica Antes vs Después -->
+            <div class="grid grid-cols-2 gap-4 mb-5">
+              <!-- Foto Antes -->
+              <figure class="bg-slate-900/90 border border-slate-700 rounded-2xl overflow-hidden flex flex-col">
+                <div class="relative aspect-[4/3] bg-slate-800 overflow-hidden">
+                  <img src="medicion_antes_1.jpg"
+                       onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                       alt="Foto medición SM206 antes de lámina Eurovision NS35 - 377.6 W/m²"
+                       class="w-full h-full object-cover" />
+                  <div class="hidden w-full h-full flex flex-col items-center justify-center p-3 text-center bg-gradient-to-b from-slate-800 to-slate-900">
+                    <svg class="w-7 h-7 text-slate-400 mb-1.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"/><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z"/></svg>
+                    <span class="text-[11px] font-bold text-slate-300">Foto Terreno: Antes</span>
+                    <span class="text-[10px] text-slate-400">medicion_antes_1.jpg</span>
+                  </div>
+                  <span class="absolute top-2 left-2 bg-slate-950/80 text-slate-200 text-[10px] font-bold px-2 py-0.5 rounded">ANTES</span>
+                </div>
+                <figcaption class="p-3 text-center">
+                  <div class="bg-[#9ea792] text-slate-900 rounded-xl py-2 px-2 shadow-inner border border-slate-600">
+                    <span class="text-[8px] font-bold uppercase tracking-widest block opacity-75">SM206 SIN LÁMINA</span>
+                    <span class="meter-lcd font-black text-2xl sm:text-3xl block">377.6</span>
+                    <span class="text-[9px] font-bold">W/m²</span>
+                  </div>
+                </figcaption>
+              </figure>
+
+              <!-- Foto Después -->
+              <figure class="bg-slate-900/90 border-2 border-csn-gold rounded-2xl overflow-hidden flex flex-col">
+                <div class="relative aspect-[4/3] bg-slate-800 overflow-hidden">
+                  <img src="medicion_despues_1.jpg"
+                       onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                       alt="Foto medición SM206 después de lámina Eurovision NS35 - 140.1 W/m²"
+                       class="w-full h-full object-cover" />
+                  <div class="hidden w-full h-full flex flex-col items-center justify-center p-3 text-center bg-gradient-to-b from-slate-800 to-slate-900">
+                    <svg class="w-7 h-7 text-csn-gold mb-1.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"/><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z"/></svg>
+                    <span class="text-[11px] font-bold text-csn-gold">Foto Terreno: Después</span>
+                    <span class="text-[10px] text-slate-400">medicion_despues_1.jpg</span>
+                  </div>
+                  <span class="absolute top-2 left-2 bg-csn-gold text-csn-navy text-[10px] font-extrabold px-2 py-0.5 rounded">DESPUÉS</span>
+                </div>
+                <figcaption class="p-3 text-center">
+                  <div class="bg-[#b7c4a5] text-slate-900 rounded-xl py-2 px-2 shadow-inner border border-csn-gold">
+                    <span class="text-[8px] font-bold uppercase tracking-widest block opacity-75">EUROVISION NS35®</span>
+                    <span class="meter-lcd font-black text-2xl sm:text-3xl block">140.1</span>
+                    <span class="text-[9px] font-bold">W/m²</span>
+                  </div>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300 border-t border-white/10 pt-3">
+            Reducción inmediata de <strong>237.5 W/m²</strong> en transmisión solar directa con lámina <strong>Eurovision NS35®</strong> sobre el cristal existente.
+          </p>
+        </div>
+      </div>
+
+      <!-- Nueva Subsección: ¿Cuál es la medida ideal en W/m² para un espacio confortable? -->
+      <div id="confort-ideal" class="mt-14 bg-csn-dark/90 border border-csn-gold/40 rounded-3xl p-6 sm:p-9 shadow-2xl">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-3">
+            <span class="inline-block bg-csn-gold/15 border border-csn-gold/40 text-csn-gold text-[11px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full">
+              Parámetro Técnico de Confort Interior
+            </span>
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight">
+              ¿Cuál es la medida ideal en <span class="text-csn-gold">W/m²</span> para un espacio confortable?
+            </h3>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Cuando medimos detrás del vidrio en un hogar u oficina, la radiación transmitida determina si el espacio se siente fresco y estable o si genera efecto invernadero y sobrecarga en el aire acondicionado.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 grid sm:grid-cols-3 gap-4">
+            <!-- Rango Ideal -->
+            <div class="bg-emerald-950/60 border-2 border-emerald-400 rounded-2xl p-5 flex flex-col justify-between">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-300 block">Zona de Confort Óptimo</span>
+                <p class="meter-lcd font-black text-2xl sm:text-3xl text-emerald-400 mt-1">≤ 120 W/m²</p>
+                <span class="text-[11px] text-emerald-200 font-semibold block mt-0.5">(Ideal: 50 – 100 W/m²)</span>
+              </div>
+              <p class="text-xs text-slate-200 mt-3 pt-3 border-t border-emerald-500/20 leading-relaxed">
+                <strong>Ambiente confortable y estable:</strong> sin sensación de calor radiante junto al ventanal, luz natural agradable y mínima exigencia para el A/C.
+              </p>
+            </div>
+
+            <!-- Rango Moderado -->
+            <div class="bg-amber-950/40 border border-csn-gold/50 rounded-2xl p-5 flex flex-col justify-between">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-csn-gold block">Carga Térmica Moderada</span>
+                <p class="meter-lcd font-black text-2xl sm:text-3xl text-csn-gold mt-1">120 – 200 W/m²</p>
+                <span class="text-[11px] text-amber-200 font-semibold block mt-0.5">Requiere climatización</span>
+              </div>
+              <p class="text-xs text-slate-300 mt-3 pt-3 border-t border-white/10 leading-relaxed">
+                Se percibe tibieza cerca del cristal y el aire acondicionado debe trabajar de forma continua durante las horas de sol directo.
+              </p>
+            </div>
+
+            <!-- Rango Crítico -->
+            <div class="bg-rose-950/40 border border-rose-500/40 rounded-2xl p-5 flex flex-col justify-between">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-300 block">Sobrecarga / Disconfort</span>
+                <p class="meter-lcd font-black text-2xl sm:text-3xl text-rose-400 mt-1">&gt; 200 W/m²</p>
+                <span class="text-[11px] text-rose-200 font-semibold block mt-0.5">Hasta 900+ W/m² sol directo</span>
+              </div>
+              <p class="text-xs text-slate-300 mt-3 pt-3 border-t border-white/10 leading-relaxed">
+                <strong>Efecto invernadero:</strong> bochorno inmediato, deslumbramiento en pantallas y alto gasto eléctrico por sobreesfuerzo del compresor HVAC.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-center text-xs text-slate-400 mt-6 max-w-3xl mx-auto">
+        *Mediciones reales tomadas en terreno con equipo SM206 (W/m²). Las prestaciones nominales oficiales y garantías dependen de la ficha técnica de cada lámina Euroglass® seleccionada según el tipo de cristal.
+      </p>
+    </div>
+  </section>
+
+  <!-- Sección 4: Reducción de Gastos Eléctricos y Huella de Carbono + Simulador -->
+  <section id="huella-carbono" class="py-16 md:py-24 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-6 space-y-5">
+          <div class="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider text-emerald-800">
+            <span>Ahorro Operacional & Descarbonización</span>
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-csn-navy leading-tight">
+            Reducción de Gastos por Menor Consumo Eléctrico y Baja de Huella de Carbono
+          </h2>
+          <p class="text-slate-700 text-base leading-relaxed">
+            En el Norte Grande, el aire acondicionado representa hasta el <strong>50% del consumo eléctrico</strong> en oficinas, comercios y viviendas climatizadas. Al instalar <strong>retrofit térmico Euroglass®</strong>, generas un retorno económico directo mes a mes y reduces las emisiones asociadas a tu operación:
+          </p>
+
+          <div class="space-y-4 pt-1">
+            <div class="flex items-start gap-4 p-5 rounded-2xl bg-csn-light border border-slate-200/80">
+              <div class="w-10 h-10 rounded-xl bg-csn-gold text-csn-navy font-display font-black flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-base text-csn-navy">1. Ahorro Directo en la Cuenta de Luz (Hasta 40% en HVAC)</h3>
+                <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                  Al bajar la radiación entrante a niveles de confort (&le; 120 W/m²), los equipos de climatización alcanzan antes la temperatura de consigna y apagan su compresor por más tiempo, recortando miles de kWh al año y prolongando su vida útil.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 p-5 rounded-2xl bg-csn-light border border-slate-200/80">
+              <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white font-display font-black flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-base text-csn-navy">2. Reducción de Huella de Carbono Operacional (Alcance 2)</h3>
+                <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                  Cada kWh ahorrado en el Sistema Eléctrico Nacional (SEN) evita ~0,38 kg de CO₂e. En un recinto tipo de 24 m² con Eurovista NS35.TP®, se evitan <strong>3.498 kWh/año</strong> (~<strong>$752.000 CLP/año</strong> a tarifa promedio de Iquique) y <strong>1.329 kg CO₂e/año</strong>.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 p-5 rounded-2xl bg-csn-light border border-slate-200/80">
+              <div class="w-10 h-10 rounded-xl bg-csn-navy text-csn-gold font-display font-black flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z"/></svg>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-base text-csn-navy">3. Cero Carbono Embebido por Demolición</h3>
+                <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                  Reutilizas tus ventanales existentes evitando la extracción, fundición y transporte de cristales y perfilería nueva.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulador Interactivo de Huella CO2 -->
+        <div class="lg:col-span-6">
+          <div class="bg-csn-dark text-white rounded-3xl p-7 sm:p-9 shadow-xl border border-slate-700 space-y-6">
+            <div class="flex items-center justify-between border-b border-white/15 pb-4">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-widest text-csn-gold">Simulador de Sostenibilidad</span>
+                <h3 class="font-display font-extrabold text-xl sm:text-2xl mt-1">Estima tu Reducción de Huella de CO₂e</h3>
+              </div>
+              <span class="bg-emerald-500/20 text-emerald-300 text-xs font-extrabold px-3 py-1 rounded-full">NORTE GRANDE</span>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-sm font-bold mb-1.5">
+                  <label for="calc-sqm">Superficie de Ventanales (m²):</label>
+                  <span id="calc-sqm-label" class="text-csn-gold font-display font-extrabold">24 m²</span>
+                </div>
+                <input id="calc-sqm" type="range" min="4" max="150" value="24" class="w-full accent-[#FABF27] cursor-pointer" />
+                <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                  <span>4 m² (Depto.)</span>
+                  <span>24 m² (Recinto tipo)</span>
+                  <span>150 m² (Edificio)</span>
+                </div>
+              </div>
+
+              <div>
+                <label for="calc-film" class="block text-xs font-bold uppercase text-slate-300 mb-1.5">Lámina Euroglass®</label>
+                <select id="calc-film" class="w-full rounded-xl bg-white/10 border border-white/20 px-3 py-2.5 text-xs sm:text-sm font-semibold text-white focus:outline-none focus:border-csn-gold">
+                  <option value="0.60" class="text-slate-900">Eurovista NS35.TP® (TSER 60%)</option>
+                  <option value="0.51" class="text-slate-900">Eurovista NS50.TP® (TSER 51%)</option>
+                  <option value="0.79" class="text-slate-900">Eurovision 20® (TSER 79%)</option>
+                  <option value="0.80" class="text-slate-900">High Reflex S-20® (TSER 80%)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Tarjeta de Resultado: Solo Huella de Carbono -->
+            <div class="pt-1">
+              <div class="bg-emerald-500/15 rounded-2xl p-5 border border-emerald-400/40 text-center">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-300 block">Baja Huella CO₂e</span>
+                <p id="res-co2" class="font-display font-extrabold text-3xl sm:text-4xl text-emerald-400 mt-1.5">1.329 kg</p>
+                <span class="text-xs text-emerald-200/80 block mt-1">CO₂e evitados / año</span>
+              </div>
+            </div>
+
+            <p class="text-[11px] text-slate-400 leading-relaxed">
+              *Proyección referencial calibrada según auditoría instrumental SM206 en Norte Grande, sujeta a orientación de fachada y régimen de uso de aire acondicionado.
+            </p>
+
+            <a id="calc-wa-btn" href="https://wa.me/56998498337?text=Hola%20Francisco,%20simule%2024%20m2%20en%20la%20web%20y%20quiero%20coordinar%20mi%20medici%C3%B3n." target="_blank" rel="noopener"
+               class="w-full bg-csn-gold hover:bg-amber-400 text-csn-navy font-extrabold py-3.5 px-5 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm">
+              <span>Evaluar esta Reducción en mi Propiedad</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alianza Euroglass® -->
+  <section id="euroglass" class="py-16 md:py-24 bg-csn-light border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-csn-slate">Alianza Estratégica & Productos Certificados</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-csn-navy mt-2">
+          Respaldo Técnico Euroglass® para Cada Tipo de Cristal
+        </h2>
+        <p class="text-slate-600 mt-3 text-base leading-relaxed">
+          Evaluamos la compatibilidad térmica de cada paño (vidrio monolítico, laminado o termopanel) para especificar la lámina arquitectónica exacta sin alterar la estructura.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 mt-10">
+        <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-xs flex flex-col justify-between">
+          <div>
+            <span class="inline-block bg-csn-navy text-csn-gold text-xs font-bold px-3 py-1 rounded-full">Nanocerámica Arquitectónica</span>
+            <h3 class="font-display font-bold text-xl text-csn-navy mt-4">Máximo Control Térmico y Visibilidad</h3>
+            <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+              Tecnología nanocerámica de alto rechazo infrarrojo sin metales reflectantes. Mantiene la estética original de fachadas y vistas panorámicas.
+            </p>
+          </div>
+          <p class="text-xs font-semibold text-csn-slate mt-6 pt-4 border-t border-slate-100">Ideal para: Departamentos, casas y terrazas acristaladas.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-7 border-2 border-csn-gold shadow-md flex flex-col justify-between">
+          <div>
+            <span class="inline-block bg-csn-gold text-csn-navy text-xs font-extrabold px-3 py-1 rounded-full">Especial Termopanel (TP)</span>
+            <h3 class="font-display font-bold text-xl text-csn-navy mt-4">Seguridad Térmica para Doble Vidriado</h3>
+            <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+              Láminas de baja absorción solar diseñadas específicamente para termopaneles (ej. serie NS35 TP), protegiendo los sellos herméticos contra sobrecalentamiento.
+            </p>
+          </div>
+          <p class="text-xs font-semibold text-csn-navy mt-6 pt-4 border-t border-slate-100">Ideal para: Edificios corporativos, oficinas y clínicas.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-xs flex flex-col justify-between">
+          <div>
+            <span class="inline-block bg-csn-navy text-csn-gold text-xs font-bold px-3 py-1 rounded-full">Seguridad & Control Solar</span>
+            <h3 class="font-display font-bold text-xl text-csn-navy mt-4">Protección Física + Eficiencia Energética</h3>
+            <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+              Retiene fragmentos de vidrio ante impactos accidentales o intentos de intrusión, sumando rechazo de calor y bloqueo UV en un solo producto.
+            </p>
+          </div>
+          <p class="text-xs font-semibold text-csn-slate mt-6 pt-4 border-t border-slate-100">Ideal para: Locales comerciales, colegios e industria.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Protocolo de Instalación Limpia "Soak Shield" -->
+  <section id="soak-shield" class="py-16 md:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-csn-slate">Estándar de Ejecución sin Obras</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-csn-navy mt-2">
+          Protocolo de Instalación Limpia "Soak Shield"
+        </h2>
+        <p class="text-slate-600 mt-3 text-base">
+          Trabajamos dentro de tu hogar u oficina sin detener tus actividades, con un método limpio, ordenado y sin dejar humedad ni residuos.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+        <div class="bg-csn-light rounded-2xl p-6 border border-slate-200/80 relative overflow-hidden">
+          <div class="w-11 h-11 rounded-xl bg-csn-navy text-csn-gold font-display font-black text-lg flex items-center justify-center mb-4">1</div>
+          <h3 class="font-display font-bold text-lg text-csn-navy">Protección “Soak Shield”</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Cobertores de absorción rápida en los pisos y resguardo completo del área de trabajo.
+          </p>
+        </div>
+
+        <div class="bg-csn-light rounded-2xl p-6 border border-slate-200/80 relative overflow-hidden">
+          <div class="w-11 h-11 rounded-xl bg-csn-navy text-csn-gold font-display font-black text-lg flex items-center justify-center mb-4">2</div>
+          <h3 class="font-display font-bold text-lg text-csn-navy">Limpieza de Precisión</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Descontaminación profunda de cristales y perfilería para lograr una claridad óptica perfecta.
+          </p>
+        </div>
+
+        <div class="bg-csn-light rounded-2xl p-6 border border-slate-200/80 relative overflow-hidden">
+          <div class="w-11 h-11 rounded-xl bg-csn-navy text-csn-gold font-display font-black text-lg flex items-center justify-center mb-4">3</div>
+          <h3 class="font-display font-bold text-lg text-csn-navy">Moldeo Térmico</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Ajuste perfecto a la geometría y curvatura del ventanal con terminación milimétrica.
+          </p>
+        </div>
+
+        <div class="bg-csn-light rounded-2xl p-6 border border-slate-200/80 relative overflow-hidden">
+          <div class="w-11 h-11 rounded-xl bg-csn-navy text-csn-gold font-display font-black text-lg flex items-center justify-center mb-4">4</div>
+          <h3 class="font-display font-bold text-lg text-csn-navy">Succión 18V</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Extracción total de humedad en los rieles y entrega certificada con trazabilidad.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cierre CTA ¡¡¡Coordina ahora tu medición!!! + Formulario WhatsApp -->
+  <section id="cotizar" class="py-16 md:py-24 hero-bg text-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5 space-y-5">
+          <span class="inline-block bg-csn-gold text-csn-navy text-xs font-extrabold uppercase tracking-widest px-3 py-1 rounded-full">
+            Evaluación en Terreno
+          </span>
+          <h2 class="font-display font-black text-3xl sm:text-5xl leading-tight">
+            ¡¡¡Coordina ahora tu <span class="text-csn-gold">medición</span>!!!
+          </h2>
+          <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+            Agenda una visita técnica sin compromiso en <strong>Iquique, Arica o Antofagasta</strong>. Medimos tus ventanales en vivo y te entregamos una propuesta de retrofit térmico y ahorro energético a medida.
+          </p>
+          <div class="pt-2 space-y-2.5 text-sm border-t border-white/15">
+            <p class="flex items-center gap-2">
+              <span class="text-csn-gold font-bold">WhatsApp Directo:</span>
+              <a href="https://wa.me/56998498337" target="_blank" rel="noopener" class="font-bold hover:underline">+56 9 9849 8337</a>
+            </p>
+            <p class="flex items-center gap-2">
+              <span class="text-csn-gold font-bold">Correo:</span>
+              <a href="mailto:francisco.concha@controlsolarnorte.cl" class="hover:underline">francisco.concha@controlsolarnorte.cl</a>
+            </p>
+            <p class="flex items-center gap-2">
+              <span class="text-csn-gold font-bold">Atención:</span>
+              <span>Francisco Concha · Control Solar Norte</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <form id="wspForm" class="bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-4">
+            <h3 class="font-display font-extrabold text-lg text-csn-navy">Enviar solicitud directa a mi WhatsApp</h3>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase text-csn-navy mb-1">Nombre o Empresa *</label>
+                <input type="text" id="clienteNombre" required placeholder="Ej. Carlos Muñoz / Empresa..."
+                       class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-csn-navy" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-csn-navy mb-1">Ciudad *</label>
+                <select id="clienteCiudad" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-csn-navy">
+                  <option value="Iquique / Alto Hospicio">Iquique / Alto Hospicio</option>
+                  <option value="Antofagasta">Antofagasta</option>
+                  <option value="Arica">Arica</option>
+                  <option value="Otra ciudad Zona Norte">Otra ciudad Zona Norte</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase text-csn-navy mb-1">Tipo de Espacio</label>
+                <select id="tipoInmueble" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-csn-navy">
+                  <option value="Departamento / Casa">Departamento / Casa</option>
+                  <option value="Oficina / Edificio Corporativo">Oficina / Edificio Corporativo</option>
+                  <option value="Local Comercial / Cafetería">Local Comercial / Cafetería</option>
+                  <option value="Nave Industrial / Faena">Nave Industrial / Faena</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-csn-navy mb-1">Cantidad de Ventanales o m²</label>
+                <input type="text" id="metrosEstimados" placeholder="Ej. 4 ventanales / 30 m²"
+                       class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-csn-navy" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase text-csn-navy mb-1">Comentarios (opcional)</label>
+              <textarea id="mensajeCliente" rows="2" placeholder="Cuéntanos si tienes sol de mañana/tarde, termopaneles o exceso de calor..."
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-csn-navy"></textarea>
+            </div>
+
+            <button type="submit"
+                    class="w-full bg-csn-gold hover:bg-amber-400 text-csn-navy font-extrabold py-4 px-6 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-base cursor-pointer">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+              <span>Coordinar Medición por WhatsApp</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-csn-dark text-slate-400 py-10 text-xs border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-3">
+        <svg viewBox="0 0 340 135" class="h-11 w-auto block" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Control Solar Norte">
+          <g transform="translate(10, 6)">
+            <polygon points="48,2 43,13 53,13" fill="#FABF27"></polygon>
+            <polygon points="70,8 61,15 69,20" fill="#FABF27"></polygon>
+            <polygon points="86,24 75,26 80,34" fill="#FABF27"></polygon>
+            <polygon points="92,46 81,41 81,51" fill="#FABF27"></polygon>
+            <polygon points="86,68 80,58 75,66" fill="#FABF27"></polygon>
+            <polygon points="10,68 21,66 16,58" fill="#FABF27"></polygon>
+            <polygon points="4,46 15,51 15,41" fill="#FABF27"></polygon>
+            <polygon points="10,24 16,34 21,26" fill="#FABF27"></polygon>
+            <polygon points="26,8 27,20 35,15" fill="#FABF27"></polygon>
+            <path d="M 22.5 58 A 28 28 0 1 1 73.5 58 A 27 27 0 0 0 22.5 58 Z" fill="#FABF27"></path>
+            <path d="M 30 57 A 22 22 0 0 1 66 57" stroke="#FABF27" stroke-width="3.6" stroke-linecap="round"></path>
+            <path d="M 35 63.5 A 15 15 0 0 1 61 63.5" stroke="#FABF27" stroke-width="3.6" stroke-linecap="round"></path>
+            <path d="M 40.5 70 A 8.5 8.5 0 0 1 55.5 70" stroke="#FABF27" stroke-width="3.6" stroke-linecap="round"></path>
+            <rect x="35.5" y="76" width="25" height="45" rx="6" fill="#FFFFFF" stroke="#56697A" stroke-width="3.8"></rect>
+            <circle cx="48" cy="87.5" r="5" fill="#56697A" stroke="#354559" stroke-width="1.8"></circle>
+            <rect x="41.5" y="97.5" width="13" height="2.8" rx="1.4" fill="#354559"></rect>
+            <rect x="41.5" y="103.5" width="13" height="2.8" rx="1.4" fill="#354559"></rect>
+            <rect x="41.5" y="109.5" width="13" height="2.8" rx="1.4" fill="#354559"></rect>
+          </g>
+          <text x="115" y="62" fill="#FFFFFF" font-family="'Montserrat', 'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="33" letter-spacing="-0.8">Control Solar</text>
+          <text x="218" y="96" text-anchor="middle" fill="#FABF27" font-family="'Montserrat', 'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="30" letter-spacing="0.5">Norte</text>
+        </svg>
+        <span class="hidden sm:inline">· Retrofit Térmico & Láminas Nanocerámicas Euroglass®</span>
+      </div>
+      <div class="text-center sm:text-right">
+        <p>Iquique · Arica · Antofagasta | +56 9 9849 8337</p>
+        <p class="mt-1">© 2026 Control Solar Norte. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón Flotante WhatsApp -->
+  <a href="https://wa.me/56998498337?text=Hola%20Francisco,%20vengo%20desde%20la%20web%20de%20Control%20Solar%20Norte%20y%20quiero%20coordinar%20una%20medici%C3%B3n."
+     target="_blank" rel="noopener" aria-label="Contactar por WhatsApp"
+     class="fixed bottom-5 right-5 z-50 bg-[#25D366] hover:bg-[#20bd5a] text-white p-4 rounded-full shadow-2xl flex items-center gap-2.5 transition transform hover:scale-105">
+    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+    <span class="hidden sm:inline font-bold text-sm pr-1">WhatsApp Directo</span>
+  </a>
+
+  <script>
+    // Simulador interactivo de reducción de huella de carbono
+    const sqmInput = document.getElementById('calc-sqm');
+    const sqmLabel = document.getElementById('calc-sqm-label');
+    const filmSelect = document.getElementById('calc-film');
+    const resCo2 = document.getElementById('res-co2');
+    const calcWaBtn = document.getElementById('calc-wa-btn');
+
+    function updateImpactCalc() {
+      const sqm = parseFloat(sqmInput.value) || 24;
+      const tser = parseFloat(filmSelect.value) || 0.60;
+      sqmLabel.textContent = `${sqm} m²`;
+
+      // Calibrado con auditoría real: 24 m2 con NS35.TP (TSER 60%) = 3.498 kWh/año y 1.329 kg CO2e/año
+      const kwhSaved = Math.round(sqm * (3498 / (24 * 0.60)) * tser);
+      const co2Saved = Math.round(kwhSaved * 0.38);
+
+      resCo2.textContent = `${co2Saved.toLocaleString('es-CL')} kg`;
+
+      const filmName = filmSelect.options[filmSelect.selectedIndex].text.split(' (')[0];
+      const msg = `Hola Francisco (Control Solar Norte), simulé en la web ${sqm} m² con ${filmName} (reducción est. de ${co2Saved.toLocaleString('es-CL')} kg CO₂e/año) y quiero coordinar mi medición.`;
+      calcWaBtn.href = `https://wa.me/56998498337?text=${encodeURIComponent(msg)}`;
+    }
+
+    sqmInput.addEventListener('input', updateImpactCalc);
+    filmSelect.addEventListener('change', updateImpactCalc);
+    updateImpactCalc();
+
+    // Formulario de contacto directo a WhatsApp
+    document.getElementById('wspForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nombre = document.getElementById('clienteNombre').value.trim();
+      const ciudad = document.getElementById('clienteCiudad').value;
+      const tipo = document.getElementById('tipoInmueble').value;
+      const metros = document.getElementById('metrosEstimados').value.trim() || 'Por definir en visita';
+      const detalle = document.getElementById('mensajeCliente').value.trim() || 'Solicito medición en vivo en mis ventanales.';
+
+      const texto = `Hola Francisco (Control Solar Norte), quiero coordinar mi medición en terreno:
+
+` +
+                    `• *Nombre/Empresa:* ${nombre}
+` +
+                    `• *Ciudad:* ${ciudad}
+` +
+                    `• *Espacio:* ${tipo}
+` +
+                    `• *Ventanales / m²:* ${metros}
+` +
+                    `• *Detalle:* ${detalle}`;
+
+      const url = `https://wa.me/56998498337?text=${encodeURIComponent(texto)}`;
+      window.open(url, '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
